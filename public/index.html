@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSRS Herblore Planner</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="page">
+    <h1>🧪 Herblore Leveling Planner</h1>
+    <p class="subtitle">Look up your account, pick a goal level, get a fastest-XP potion-making plan.</p>
+
+    <section class="card">
+      <label for="username">OSRS account name</label>
+      <div class="row">
+        <input id="username" type="text" placeholder="e.g. Zezima" autocomplete="off" />
+        <button id="lookupBtn">Look up</button>
+      </div>
+      <p id="lookupStatus" class="status"></p>
+    </section>
+
+    <section class="card" id="resultCard" hidden>
+      <p id="currentLevelDisplay"></p>
+
+      <label for="goalLevel">Goal Herblore level</label>
+      <div class="row">
+        <select id="goalLevel"></select>
+      </div>
+
+      <label>Plan type</label>
+      <div class="row plan-type-row">
+        <label class="radio-label">
+          <input type="radio" name="planType" value="xp" checked /> Fastest XP
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="planType" value="profit" /> Most profitable (live GE prices)
+        </label>
+      </div>
+
+      <div class="row">
+        <button id="planBtn">Calculate plan</button>
+      </div>
+      <p id="planStatus" class="status"></p>
+    </section>
+
+    <section class="card" id="summaryCard" hidden>
+      <h2>Summary</h2>
+      <p id="summaryText"></p>
+    </section>
+
+    <section class="card" id="stepsCard" hidden>
+      <h2>Step-by-step plan</h2>
+      <table id="stepsTable">
+        <thead>
+          <tr id="stepsTableHead">
+            <th>Levels</th>
+            <th>Potion</th>
+            <th>Potions to make</th>
+            <th>Herb</th>
+            <th>Vials of water</th>
+            <th>Secondary</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section class="card" id="totalsCard" hidden>
+      <h2>Total materials needed</h2>
+      <div class="totals-grid">
+        <div>
+          <h3>Herbs (grimy)</h3>
+          <ul id="herbTotals"></ul>
+        </div>
+        <div>
+          <h3>Secondary ingredients</h3>
+          <ul id="secondaryTotals"></ul>
+        </div>
+        <div>
+          <h3>Other</h3>
+          <ul id="otherTotals"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="costCard" hidden>
+      <h2>Cost &amp; profit</h2>
+      <p class="hint">
+        Prices are pre-filled from the live GE data. Edit any price to match what you'd actually
+        pay/sell for, and the totals below update automatically.
+      </p>
+      <h3>Materials needed</h3>
+      <table id="costTable">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Price/item</th>
+            <th>Last traded</th>
+            <th>Total cost</th>
+          </tr>
+        </thead>
+        <tbody id="costTableBody"></tbody>
+      </table>
+
+      <h3>Potions produced</h3>
+      <p class="hint">
+        Potions are made as 3-dose but sold on the GE as 4-dose - selling means decanting
+        first (4 made = 3 sold).
+      </p>
+      <table id="revenueTable">
+        <thead>
+          <tr>
+            <th>Potion</th>
+            <th>Made (3-dose)</th>
+            <th>Sold (4-dose)</th>
+            <th>Sell price/potion (4-dose)</th>
+            <th>Total revenue</th>
+          </tr>
+        </thead>
+        <tbody id="revenueTableBody"></tbody>
+      </table>
+
+      <div class="row">
+        <button id="resetPricesBtn" type="button">Reset to market prices</button>
+      </div>
+      <p id="totalMoneyNeeded" class="cost-summary"></p>
+      <p id="totalRevenueText" class="cost-summary"></p>
+      <p id="estimatedProfitText" class="cost-summary"></p>
+    </section>
+
+    <p class="disclaimer">
+      Data source: potion list compiled from the OSRS Wiki. Optimized purely for fastest XP
+      (highest XP per potion made at each level), not lowest cost. Multi-tier potions requiring
+      another finished potion as an ingredient (Sanfew serum, Divine potions, Extended potions,
+      Super combat potion, etc.) are excluded from this planner.
+    </p>
+  </div>
+
+  <script src="js/xpTable.js"></script>
+  <script src="js/potions.js"></script>
+  <script src="js/prices.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
